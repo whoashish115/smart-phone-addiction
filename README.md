@@ -25,6 +25,18 @@ Three models are trained on 5 folds and blended.
 On top of the given columns I added a few of my own, like screen time against work hours, sleep
 deficit, notifications per app open, weekend against weekday use, and how many answers were missing.
 
+## Files
+
+| | |
+|---|---|
+| `notebook.ipynb` | charts of the data, scores and what the model uses |
+| `train.py` | features, training and blending |
+| `models/` | the 15 trained models |
+| `kaggle/` | the two entries I submitted |
+
+`kaggle/submission.csv` is the one scored above. `submission_v2.csv` was a later experiment and its
+code isn't here.
+
 ## Run
 
 Needs Python 3.14. Download `train.csv` and `test.csv` from the
@@ -32,14 +44,14 @@ Needs Python 3.14. Download `train.csv` and `test.csv` from the
 
 ```bash
 pip install -r requirements.txt
-python train.py --smoke   # quick test on a small sample
-python train.py           # full run, about 2.5 hours on 12 threads
+python train.py           # uses the saved models, about 5 minutes
+python train.py --smoke   # trains on a small sample as a quick test
 ```
 
-The full run writes `submission.csv` and saves the 15 trained models in `models/`. Run it again and it
-picks up whatever is already saved there. Delete `models/` to train from scratch.
+To train from scratch, delete `models/` first. That takes about 2.5 hours on 12 threads.
 
-The data and models are too big for the repo, so they are not included.
+The saved models are from a retrain, so the `submission.csv` you get is very slightly different from
+the one I submitted.
 
 ## Credits
 
