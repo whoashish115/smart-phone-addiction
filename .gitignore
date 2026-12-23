@@ -1,0 +1,6 @@
+data/
+models/
+kaggle/
+submission*.csv
+__pycache__/
+.venv/
